@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora</title>
+
+<style>
+    body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background: #1e1e1e;
+        font-family: Arial, sans-serif;
+    }
+
+    .calculadora {
+        background: #2b2b2b;
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+
+    .display {
+        width: 100%;
+        height: 60px;
+        margin-bottom: 15px;
+        font-size: 28px;
+        text-align: right;
+        padding: 10px;
+        border: none;
+        border-radius: 10px;
+        background: #000;
+        color: #0f0;
+        box-sizing: border-box;
+    }
+
+    .botoes {
+        display: grid;
+        grid-template-columns: repeat(4, 70px);
+        gap: 10px;
+    }
+
+    button {
+        height: 70px;
+        font-size: 22px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        background: #444;
+        color: white;
+        transition: 0.2s;
+    }
+
+    button:hover {
+        background: #666;
+    }
+
+    .operador {
+        background: #ff9500;
+    }
+
+    .operador:hover {
+        background: #e08900;
+    }
+
+    .limpar {
+        background: #ff3b30;
+    }
+
+    .limpar:hover {
+        background: #cc2f26;
+    }
+
+    .igual {
+        background: #34c759;
+        grid-row: span 2;
+        height: 150px;
+    }
+
+    .igual:hover {
+        background: #28a745;
+    }
+
+    .zero {
+        grid-column: span 2;
+    }
+</style>
+<script>
+    window.onload = inicio;
+    let b1, b2, b3, b4, b5, b6, b7, b8, b9, b0;
+    let display, clean; 
+    let plus, minus, times, div;
+    let equal;
+
+    function inicio() 
+    {        
+        b1 = document.getElementById("1");
+        b1.addEventListener('click', () => adicionar("1"));
+        
+        b2 = document.getElementById("2");
+        b2.addEventListener('click', () => adicionar("2"));
+        
+        b3 = document.getElementById("3");
+        b3.addEventListener('click', () => adicionar("3")); 
+        
+        b4 = document.getElementById("4");
+        b4.addEventListener('click', () => adicionar("4")); 
+
+        b5 = document.getElementById("5");
+        b5.addEventListener('click', () => adicionar("5")); 
+
+        b6 = document.getElementById("6");
+        b6.addEventListener('click', () => adicionar("6")); 
+        
+        b7 = document.getElementById("7");
+        b7.addEventListener('click', () => adicionar("7"));  
+
+        b8 = document.getElementById("8");
+        b8.addEventListener('click', () => adicionar("8"));  
+        
+        b9 = document.getElementById("9");
+        b9.addEventListener('click', () => adicionar("9")); 
+        
+        b0 = document.getElementById("0");
+        b0.addEventListener('click', () => adicionar("0"));  
+
+        plus = document.getElementById("plus");
+        plus.addEventListener('click', () => adicionar("+"));
+
+        minus = document.getElementById("minus");
+        minus.addEventListener('click', () => adicionar("-"));
+
+        times = document.getElementById("times");
+        times.addEventListener('click', () => adicionar("*"));
+
+        div = document.getElementById("divided");
+        div.addEventListener('click', () => adicionar("/"));
+
+        clean = document.getElementById("clean");
+        clean.addEventListener('click', cleaning);
+
+        equal = document.getElementById("equals");
+        equal.addEventListener('click', calcular);
+    }
+
+    function adicionar(valor)
+    {
+        document.getElementById("display").value += valor;
+    }   
+
+    function calcular()
+    {
+        try
+        {
+            document.getElementById("display").value = eval(document.getElementById("display").value);
+        }
+        catch
+        {
+            document.getElementById("display").value = "ERROR!";
+        }
+    }
+    
+    function cleaning()
+    {
+        document.getElementById("display").value = "";
+    }
+
+</script>
+</head>
+<body>
+
+<div class="calculadora">
+    <input type="text" id="display" class="display" placeholder="0" disabled>
+
+    <div class="botoes">
+        <button id="clean", class="limpar">C</button>
+        <button id="divided" class="operador">/</button>
+        <button id="times" class="operador">*</button>
+        <button id="minus" class="operador">-</button>
+
+        <button id="1">1</button>
+        <button id="2">2</button>
+        <button id="3">3</button>
+        <button id="plus" class="operador">+</button>
+
+        <button id="4">4</button>
+        <button id="5">5</button>
+        <button id="6">6</button>
+        <button id="equals" class="igual">=</button>
+
+        <button id="7">7</button>
+        <button id="8">8</button>
+        <button id="9">9</button>
+
+        <button id="0" class="zero">0</button>
+        <button id="dot" >.</button>
+    </div>
+</div>
+
+</body>
+</html>
